@@ -1,0 +1,94 @@
+#pragma code_page(65001)
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include "afxres.h"
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(65001)
+#endif
+
+IDR_MAINFRAME           ICON                    "res\\IDR_MAINFRAME.ico"
+
+IDD_ABOUTBOX DIALOG 0, 0, 235, 55
+STYLE 0x80C800C0
+CAPTION "About NpcServer"
+FONT 9, "宋体"
+BEGIN
+    CONTROL         128,65535,"STATIC",0x50000003,11,17,20,20
+    CONTROL         "NpcServer 1.0 version",65535,"STATIC",0x50020080,40,10,119,8
+    CONTROL         "Copy right (C) 2003 tqdigital",65535,"STATIC",0x50020000,40,25,119,8
+    CONTROL         "OK",1,"BUTTON",0x50030001,178,7,50,14
+END
+
+IDD_NPCSERVER_DIALOG DIALOGEX 0, 0, 320, 255
+STYLE 0x90CA00C0
+EXSTYLE 0x00040000
+CAPTION "NpcServer"
+FONT 9, "宋体", 0, 0, 1
+BEGIN
+    CONTROL         "no use",1,"BUTTON",0x50010001,98,234,50,14
+    CONTROL         "Close",2,"BUTTON",0x50010000,263,234,50,14
+    CONTROL         "Static",1001,"STATIC",0x5002100C,7,7,149,117
+    CONTROL         "Static",1002,"STATIC",0x5002100C,162,7,151,117
+    CONTROL         "",1000,"EDIT",0x50B10844,7,131,306,92
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,3388,0,1
+ PRODUCTVERSION 1,4,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "Comments", ""
+            VALUE "CompanyName", ""
+            VALUE "FileDescription", "NpcServer Microsoft 基础类应用程序\0"
+            VALUE "FileVersion", "1, 3388, 0, 1\0"
+            VALUE "InternalName", "NpcServer\0"
+            VALUE "LegalCopyright", "版权所有 (C) 2002\0"
+            VALUE "LegalTrademarks", ""
+            VALUE "OriginalFilename", "NpcServer.EXE\0"
+            VALUE "PrivateBuild", ""
+            VALUE "ProductName", "NpcServer 应用程序\0"
+            VALUE "ProductVersion", "1, 4, 0, 0\0"
+            VALUE "SpecialBuild", ""
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 0x4b0
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ABOUTBOX            "关于 NpcServer(&A)..."
+END
+
+#endif
+
+#ifndef APSTUDIO_INVOKED
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE 4, 2
+#pragma code_page(65001)
+#endif
+#include "l.chs\afxres.rc"
+#endif
+
+#endif

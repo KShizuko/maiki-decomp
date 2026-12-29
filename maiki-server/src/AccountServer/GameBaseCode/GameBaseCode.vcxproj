@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{27EAE4F9-69CE-45D9-B4E4-D4CFB0A7E034}</ProjectGuid>
+    <RootNamespace>GameBaseCode</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>false</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\props\maiki-server.props" />
+  <Import Project="..\..\..\props\maiki-connector.props" />
+  <PropertyGroup>
+    <TargetName>AccountGameBaseCode</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>.;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="BaseFunc.cpp" />
+    <ClCompile Include="MyDatabase.cpp" />
+    <ClCompile Include="MyField.cpp" />
+    <ClCompile Include="MyRecord.cpp" />
+    <ClCompile Include="MyRecordset.cpp" />
+    <ClCompile Include="PrcHeap.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BaseFunc.h" />
+    <ClInclude Include="I_mydb.h" />
+    <ClInclude Include="mydatabase.h" />
+    <ClInclude Include="mydb.h" />
+    <ClInclude Include="MyField.h" />
+    <ClInclude Include="myrecord.h" />
+    <ClInclude Include="myrecordset.h" />
+    <ClInclude Include="PrcHeap.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

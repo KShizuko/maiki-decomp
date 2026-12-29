@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DB44F9FE-19B2-41ED-A0EE-979659B476AB}</ProjectGuid>
+    <RootNamespace>AiModule</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>.;source;..\Common;..\GameBaseCodeMT;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="I_AiCenter.h" />
+    <ClInclude Include="AiData.h" />
+    <ClInclude Include="source\define.h" />
+    <ClInclude Include="source\Fact.h" />
+    <ClCompile Include="source\Fact.cpp" />
+    <ClInclude Include="source\SymbolTable.h" />
+    <ClCompile Include="source\SymbolTable.cpp" />
+    <ClInclude Include="source\RuleSet.h" />
+    <ClCompile Include="source\RuleSet.cpp" />
+    <ClInclude Include="source\FactSet.h" />
+    <ClCompile Include="source\FactSet.cpp" />
+    <ClInclude Include="source\Syntax.h" />
+    <ClCompile Include="source\Syntax.cpp" />
+    <ClInclude Include="source\AiCenter.h" />
+    <ClCompile Include="source\AiCenter.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{16B71AF0-5D51-4A55-921E-726EDEF907F7}</ProjectGuid>
+    <RootNamespace>accountserver_tests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <Import Project="..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><AdditionalIncludeDirectories>..\..\src\AccountServer;..\..\src\AccountServer\GameBaseCode;$(VCInstallDir)Auxiliary\VS\UnitTest\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;user32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="account_base_tests.cpp" />
+    <ClCompile Include="account_msg_tests.cpp" />
+    <ClCompile Include="account_online_tests.cpp" />
+    <ClCompile Include="account_socket_tests.cpp" />
+    <ClCompile Include="gamebasecode_tests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AccountServer\AccountKernel.vcxproj"><Project>{2BA62A38-D8C4-4C07-B070-8EECF57AFE9A}</Project></ProjectReference>
+    <ProjectReference Include="..\..\src\AccountServer\GameBaseCode\GameBaseCode.vcxproj"><Project>{27EAE4F9-69CE-45D9-B4E4-D4CFB0A7E034}</Project></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

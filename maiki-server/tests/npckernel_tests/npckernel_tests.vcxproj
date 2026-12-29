@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F958E0E7-BA33-4075-BD40-4CA1CB79E0B9}</ProjectGuid>
+    <RootNamespace>npckernel_tests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <Import Project="..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>..\..\src\NpcServer\NpcKernel;..\..\src\NpcServer\NpcKernel\NetWork;..\..\src\NpcServer;..\..\src\GameBaseCodeMT;..\..\src\MapData;..\..\src\AiModule;..\..\src\Common;$(VCInstallDir)Auxiliary\VS\UnitTest\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link><AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="npckernel_tests.cpp" />
+    <ClCompile Include="layout_npckernel.cpp" />
+    <ClCompile Include="layout_npcshell.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Common\Common_Npc.vcxproj"><Project>{F573ABA2-6724-4CB4-A1C1-19F756977591}</Project></ProjectReference>
+    <ProjectReference Include="..\..\src\NpcServer\NpcKernel\NpcKernel.vcxproj"><Project>{7F2FE01F-FB9F-47F2-9163-B75A075E344D}</Project></ProjectReference>
+    <ProjectReference Include="..\..\src\AiModule\AiModule.vcxproj"><Project>{DB44F9FE-19B2-41ED-A0EE-979659B476AB}</Project></ProjectReference>
+    <ProjectReference Include="..\..\src\MapData\MapData_Npc.vcxproj"><Project>{03484E31-EF28-488F-BCCE-2826ECD57986}</Project></ProjectReference>
+    <ProjectReference Include="..\..\src\GameBaseCodeMT\GameBaseCodeMT_Npc.vcxproj"><Project>{6D3D7DD3-280D-4797-A7E7-8B02A3CD3F9C}</Project></ProjectReference>
+    <ProjectReference Include="..\..\src\Analyst\Analyst.vcxproj"><Project>{8BCE3941-0B58-4C30-AB69-126E64E85E7B}</Project></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

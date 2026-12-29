@@ -1,0 +1,59 @@
+#include "DropRuleMap.h"
+#include "AutoPtr.h"
+#include "DropRuleGroup.h"
+MYHEAP_IMPLEMENTATION(CDropRuleMap,s_heap)
+
+CDropRuleMap::CDropRuleMap()
+{
+
+}
+
+CDropRuleMap::~CDropRuleMap()
+{
+	Destroy();
+}
+
+bool	CDropRuleMap::Create(IDatabase*	pDb)
+{
+	CHECKF(pDb);
+
+	char szSQL[1024];
+	sprintf(szSQL, "SELECT DISTINCT group_id FROM %s ORDER BY group_id", _TBL_DROPITEMRULE);
+	CAutoPtr<IRecordset> pRes = pDb->CreateNewRecordset(szSQL, true);
+	if(pRes)
+	{
+		CDropRuleGroup*	pRuleGroup = NULL;
+		OBJID	idRuleGroup;
+		DEBUG_TRY
+		for (int i=0; i<pRes->RecordCount(); i++)
+		{
+			idRuleGroup = pRes->LoadDWord("group_id");
+			pRuleGroup = CDropRuleGroup::CreateNew();
+			if (!pRuleGroup)
+				return false;
+			if (!pRuleGroup->Create(idRuleGroup, pDb))
+			{
+				pRuleGroup->Release();
+				return false;
+			}
+			m_map[idRuleGroup] = pRuleGroup;
+			pRes->MoveNext();
+		}
+		return true;
+		DEBUG_CATCH("CDropRuleMap::Create()")
+	}
+
+	return true;
+}
+void	CDropRuleMap::Destroy()
+{
+	DEBUG_TRY
+	for (Iter it=m_map.begin(); it!=m_map.end(); it++)
+	{
+		CDropRuleGroup*	pRule = it->second;
+		if (pRule)
+			pRule->Release();
+	}
+	DEBUG_CATCH("CDropRuleMap::Destroy()")
+	m_map.clear();
+}

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9B861E8D-B6B9-4C18-8E3B-F0C58F6FE86E}</ProjectGuid>
+    <RootNamespace>WorldKernel</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\props\maiki-server.props" />
+  <Import Project="..\..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>WORLD_KERNEL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;NETWORK2;..\share;..;..\..\GameShare;..\..\Common;..\..\Comm;..\..\GameBaseCodeMT;..\..\GameBaseCodeMT\GameDbCode;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="StrChecker.cpp" />
+    <ClCompile Include="WorldConfig.cpp" />
+    <ClCompile Include="MessageBoard.cpp" />
+    <ClCompile Include="MapList.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="NETWORK2\MsgName.cpp" />
+    <ClCompile Include="NETWORK2\MsgTalk.cpp" />
+    <ClCompile Include="NETWORK2\NetMsg.cpp" />
+    <ClCompile Include="NETWORK2\MsgLogin_A.cpp" />
+    <ClCompile Include="NETWORK2\MsgFee_A.cpp" />
+    <ClCompile Include="NETWORK2\MsgQueryFee_A.cpp" />
+    <ClCompile Include="ConnectUser.cpp" />
+    <ClCompile Include="NETWORK2\MsgDialog.cpp" />
+    <ClCompile Include="NETWORK2\MsgAiNpcInfo.cpp" />
+    <ClCompile Include="NETWORK2\MsgMessageBoard.cpp" />
+    <ClCompile Include="NETWORK2\MsgConnect.cpp" />
+    <ClCompile Include="NETWORK2\MsgResumePlayer.cpp" />
+    <ClCompile Include="NETWORK2\MsgFriend.cpp" />
+    <ClCompile Include="NETWORK2\MsgLogin.cpp" />
+    <ClCompile Include="NETWORK2\MsgRegister.cpp" />
+    <ClCompile Include="NETWORK2\MsgConnect_A.cpp" />
+    <ClCompile Include="UserInfoTrace.cpp" />
+    <ClCompile Include="SupermanList.cpp" />
+    <ClCompile Include="SynWorldManager.cpp" />
+    <ClCompile Include="SynWorldShell.cpp" />
+    <ClCompile Include="UserList.cpp" />
+    <ClCompile Include="WorldKernel.cpp" />
+    <ClInclude Include="WorldKernel.h" />
+    <ClInclude Include="UserList.h" />
+    <ClInclude Include="ConnectUser.h" />
+    <ClInclude Include="MapList.h" />
+    <ClInclude Include="SynWorldManager.h" />
+    <ClInclude Include="SynWorldShell.h" />
+    <ClInclude Include="SupermanList.h" />
+    <ClInclude Include="MessageBoard.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="StrChecker.h" />
+    <ClInclude Include="WorldConfig.h" />
+    <ClInclude Include="UserInfoTrace.h" />
+    <ClInclude Include="NETWORK2\NetMsg.h" />
+    <ClInclude Include="NETWORK2\AllMsg.h" />
+    <ClInclude Include="NETWORK2\MsgAccount_A.h" />
+    <ClInclude Include="NETWORK2\MsgLogin_A.h" />
+    <ClInclude Include="NETWORK2\MsgConnect_A.h" />
+    <ClInclude Include="NETWORK2\MsgFee_A.h" />
+    <ClInclude Include="NETWORK2\MsgQueryFee_A.h" />
+    <ClInclude Include="NETWORK2\MsgConnect.h" />
+    <ClInclude Include="NETWORK2\MsgResumePlayer.h" />
+    <ClInclude Include="NETWORK2\MsgLogin.h" />
+    <ClInclude Include="NETWORK2\MsgRegister.h" />
+    <ClInclude Include="NETWORK2\MsgTalk.h" />
+    <ClInclude Include="NETWORK2\MsgName.h" />
+    <ClInclude Include="NETWORK2\MsgFriend.h" />
+    <ClInclude Include="NETWORK2\MsgDialog.h" />
+    <ClInclude Include="NETWORK2\MsgAiNpcInfo.h" />
+    <ClInclude Include="NETWORK2\MsgMessageBoard.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

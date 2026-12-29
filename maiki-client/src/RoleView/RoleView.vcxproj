@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-0014-4000-8000-000000000014}</ProjectGuid>
+    <RootNamespace>RoleView</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki.props" />
+  <PropertyGroup>
+    <TargetName>RoleView</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(MaikiRoot)src\Role3D;$(MaikiRoot)src\GameData;$(MaikiRoot)src\BaseCode;$(MaikiRoot)src\GraphicData;$(MaikiRoot)src\graphic;$(MaikiRoot)src\C3_CORE_DLL\include;$(MaikiRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>ROLEVIEW_EXPORTS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(MaikiRoot)bin\$(Configuration)\Role3D.lib;$(MaikiRoot)bin\$(Configuration)\GameData.lib;$(MaikiRoot)bin\$(Configuration)\GraphicData.lib;$(MaikiRoot)bin\$(Configuration)\graphic.lib;$(MaikiRoot)bin\$(Configuration)\NDsound.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\graphic\BaseFunc.cpp" />
+    <ClInclude Include="..\graphic\BaseFunc.h" />
+    <ClCompile Include="RoleView.cpp" />
+    <ClInclude Include="IRoleView.h" />
+    <ClCompile Include="3DRole.cpp" />
+    <ClInclude Include="3DRole.h" />
+    <ClCompile Include="3DStatuary.cpp" />
+    <ClInclude Include="3DStatuary.h" />
+    <ClCompile Include="3DTarget.cpp" />
+    <ClInclude Include="3DTarget.h" />
+    <ClCompile Include="3DTaskNpc.cpp" />
+    <ClInclude Include="3DTaskNpc.h" />
+    <ClCompile Include="SynStone.cpp" />
+    <ClInclude Include="SynStone.h" />
+    <ClCompile Include="BoothNpc.cpp" />
+    <ClInclude Include="BoothNpc.h" />
+    <ClCompile Include="DiceView.cpp" />
+    <ClInclude Include="DiceView.h" />
+    <ClCompile Include="TerrainNpcView.cpp" />
+    <ClInclude Include="TerrainNpcView.h" />
+    <ClCompile Include="NpcXView.cpp" />
+    <ClInclude Include="NpcXView.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Role3D\Role3D.vcxproj">
+      <Project>{A1B2C3D4-0012-4000-8000-000000000012}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\GameData\GameData.vcxproj">
+      <Project>{A1B2C3D4-000E-4000-8000-00000000000E}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,124 @@
+#if !defined(AFX_MSGITEM_H__9AB1BCEA_F6D1_4413_A39D_8AC35C9FF655__INCLUDED_)
+#define AFX_MSGITEM_H__9AB1BCEA_F6D1_4413_A39D_8AC35C9FF655__INCLUDED_
+
+#if _MSC_VER > 1000
+#pragma once
+#endif
+
+#include "NetMsg.h"
+
+enum
+{
+		ITEMACT_NONE			=0, 
+		ITEMACT_BUY				=1,
+		ITEMACT_SELL			=2,
+		ITEMACT_DROP			=3,
+		ITEMACT_USE				=4,
+		ITEMACT_EQUIP			=5,
+		ITEMACT_UNEQUIP			=6,
+		ITEMACT_SPLITITEM		=7,
+		ITEMACT_COMBINEITEM		=8,
+		ITEMACT_QUERYMONEYSAVED	=9,
+		ITEMACT_SAVEMONEY		=10,
+		ITEMACT_DRAWMONEY		=11,
+		ITEMACT_DROPMONEY		=12,
+		ITEMACT_SPENDMONEY		=13,
+		ITEMACT_REPAIR			=14,
+		ITEMACT_REPAIRALL		=15,
+		ITEMACT_IDENT			=16,
+		ITEMACT_DURABILITY		=17,
+		ITEMACT_DROPEQUIPMENT	=18,
+		ITEMACT_IMPROVE			=19,
+		ITEMACT_UPLEV			=20,
+		ITEMACT_BOOTH_QUERY		=21,
+		ITEMACT_BOOTH_ADD		=22,
+		ITEMACT_BOOTH_DEL		=23,
+		ITEMACT_BOOTH_BUY		=24,
+		ITEMACT_SYNCHRO_AMOUNT	=25,
+		ITEMACT_FIREWORKS		=26,
+
+		ITEMACT_COMPLETE_TASK   =27,
+		ITEMACT_EUDEMON_EVOLVE	=28,
+		ITEMACT_EUDEMON_REBORN	=29,
+		ITEMACT_EUDEMON_ENHANCE	=30,
+		ITEMACT_CALL_EUDEMON	=31,
+		ITEMACT_KILL_EUDEMON	=32,
+		ITEMACT_EUDEMON_EVOLVE2 =33,
+		ITEMACT_EUDEMON_ATKMODE	=34,
+		ITEMACT_ATTACH_EUDEMON  =35,
+		ITEMACT_DETACH_EUDEMON  =36,
+		ITEMACT_MOTION_QUERY	=38,
+		ITEMACT_POST_493		=39,
+		ITEMACT_POST_494		=40,
+		ITEMACT_EUDEMON_DELMAGIC	=41,
+		ITEMACT_POST_4A0		=42,
+		ITEMACT_EUDEMON_EFFECT	=43,
+		ITEMACT_TALENT_GAIN		=44,
+		ITEMACT_DATA_50			=50,
+		ITEMACT_DATA_51			=51,
+		ITEMACT_BOOTH_ADD_EMONEY	=52,
+		ITEMACT_DATA_54			=54,
+		ITEMACT_POST_4B6		=55,
+		ITEMACT_DATA1268		=57,
+		ITEMACT_SUPERBALL		=58,
+		ITEMACT_DATA_62			=62,
+		ITEMACT_104				=104,
+		ITEMACT_107				=107,
+		ITEMACT_111				=111,
+		ITEMACT_112				=112,
+		ITEMACT_113				=113,
+		ITEMACT_116				=116,
+		ITEMACT_117				=117,
+		ITEMACT_120				=120,
+		ITEMACT_121				=121,
+
+		ITEMACT_PING			=27,
+		ITEMACT_ENCHANT			=28,
+};
+
+class CMsgItem : public CNetMsg  
+{
+public:
+	CMsgItem();
+	virtual ~CMsgItem();
+
+	BOOL	Create	(OBJID id, DWORD data, int nAction);
+	BOOL	Create	(OBJID id, int nAction);
+	BOOL	CreateEx	(OBJID id, DWORD data, USHORT usAction, DWORD dwData2);
+	BOOL	Create	(OBJID id, USHORT usPosX, USHORT usPosY, int nAction);
+	BOOL	Create	(OBJID id, DWORD data, USHORT usAction, USHORT usData10, UCHAR ucData12);
+	BOOL	Create	(OBJID id, DWORD data, USHORT usAction, USHORT usData10, UCHAR ucData12, UCHAR ucData13);
+	BOOL	CreatePos	(OBJID id, DWORD dwData2, USHORT usPosX, USHORT usPosY, USHORT usAction);
+
+public:	
+	BOOL	Create		(char* pMsgBuf, DWORD dwSize);
+	void	Process		(void* pInfo);
+
+protected:
+	typedef struct {
+		unsigned short	unMsgSize;
+		unsigned short	unMsgType;
+
+		OBJID		id;
+		union {
+			DWORD		dwData;
+			struct {
+				USHORT	usPosY;
+				USHORT	usPosX;
+			};
+		};
+		USHORT		usAction;
+		union {
+		DWORD		dwData2;
+			struct {
+				USHORT	usData10;
+				UCHAR	ucData12;
+				UCHAR	ucData13;
+			};
+		};
+	}MSG_Info;
+
+	MSG_Info*	m_pInfo;
+};
+
+#endif

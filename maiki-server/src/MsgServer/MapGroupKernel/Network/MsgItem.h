@@ -1,0 +1,103 @@
+#if !defined(AFX_MSGITEM_H__9AB1BCEA_F6D1_4413_A39D_8AC35C9FF655__INCLUDED_)
+#define AFX_MSGITEM_H__9AB1BCEA_F6D1_4413_A39D_8AC35C9FF655__INCLUDED_
+
+#if _MSC_VER > 1000
+#pragma once
+#endif
+
+#include "NetMsg.h"
+
+enum {	ITEMACT_NONE			=0,
+		ITEMACT_BUY,
+		ITEMACT_SELL,
+		ITEMACT_DROP,
+		ITEMACT_USE,
+		ITEMACT_EQUIP			=5,
+		ITEMACT_UNEQUIP,
+		ITEMACT_SPLITITEM,
+		ITEMACT_COMBINEITEM,
+		ITEMACT_QUERYMONEYSAVED,
+		ITEMACT_SAVEMONEY		=10,
+		ITEMACT_DRAWMONEY,
+		ITEMACT_DROPMONEY,
+		ITEMACT_SPENDMONEY,
+		ITEMACT_REPAIR,
+		ITEMACT_REPAIRALL		=15,
+		ITEMACT_IDENT,
+		ITEMACT_DURABILITY,
+		ITEMACT_DROPEQUIPMENT,
+		ITEMACT_IMPROVE,
+		ITEMACT_UPLEV			=20,
+		ITEMACT_BOOTH_QUERY,
+		ITEMACT_BOOTH_ADD,
+		ITEMACT_BOOTH_DEL,
+		ITEMACT_BOOTH_BUY,
+		ITEMACT_SYNCHRO_AMOUNT	=25,
+		ITEMACT_FIREWORKS,
+
+		ITEMACT_COMPLETE_TASK,
+		ITEMACT_EUDEMON_EVOLVE,
+		ITEMACT_EUDEMON_REBORN,
+		ITEMACT_EUDEMON_ENHANCE	=30,
+		ITEMACT_CALL_EUDEMON,
+		ITEMACT_KILL_EUDEMON,
+		ITEMACT_EUDEMON_EVOLVE2,
+		ITEMACT_EUDEMON_ATKMODE,
+		ITEMACT_ATTACH_EUDEMON	=35,
+		ITEMACT_DETACH_EUDEMON,
+		ITEMACT_EUDEMON_UNDERSTAND	=43,
+		ITEMACT_EUDEMON_DISMOUNT	=111,
+		ITEMACT_GHOSTEXCHGEXP_BUYGHOSTGEM	=112,
+		ITEMACT_GHOSTEXCHGEXP_UPLEV	=113,
+		ITEMACT_BOOTH_DEL_REMOTE	=117,
+		ITEMACT_QUERYMONEY			=122,
+		ITEMACT_QUERYEMONEY			=123,
+};
+
+class CMsgItem : public CNetMsg
+{
+public:
+	CMsgItem();
+	virtual ~CMsgItem();
+
+	BOOL	Create	(OBJID id, int nAction, DWORD dwData = 0xFF, OBJID idTarget = 0);
+	BOOL	Create	(OBJID id, int nAction, int nNibble, int nByte, int nHigh, OBJID idTarget);
+	BOOL	CreateUint64	(OBJID id, int nAction, unsigned __int64 u64Data);
+	bool	Create2	(OBJID id, int nAction, DWORD dwData, USHORT usDelItemWay);
+
+public:
+	BOOL	Create		(char* pMsgBuf, DWORD dwSize);
+	void	Process		(void* pInfo);
+
+protected:
+	typedef struct {
+		MSGHEAD_DEFINE
+
+		OBJID		id;
+		union {
+			DWORD		dwData;
+			struct {
+				USHORT	usPosY;
+				USHORT	usPosX;
+			};
+			struct {
+				DWORD	dwNibble	: 4;
+				DWORD	dwByte		: 8;
+				DWORD	dwHigh		: 20;
+			};
+		};
+		USHORT		usAction;
+		union {
+			OBJID		idTarget;
+			struct {
+				USHORT	usTargetLow;
+				UCHAR	ucTarget2;
+				UCHAR	ucTarget3;
+			};
+		};
+	}MSG_Info;
+
+	MSG_Info*	m_pInfo;
+};
+
+#endif

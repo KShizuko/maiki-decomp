@@ -1,0 +1,16 @@
+bin/
+obj/
+vendor/build/
+distributable/**/*.exe
+distributable/**/*.log
+distributable/**/*.LOG
+distributable/GameServer/map/
+distributable/GameServer/PuzzleSave/
+distributable/GameServer/ini/
+distributable/GameServer/*log/
+distributable/GameServer/playeronline/
+distributable/GameServer/verify.dat
+.vs/
+*.user
+TestResults/
+tests/*/out/

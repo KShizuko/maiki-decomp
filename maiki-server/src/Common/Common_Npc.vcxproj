@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F573ABA2-6724-4CB4-A1C1-19F756977591}</ProjectGuid>
+    <RootNamespace>Common_Npc</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="common.cpp" />
+    <ClCompile Include="CacheFile.cpp" />
+    <ClCompile Include="StackDump.cpp" />
+    <ClCompile Include="BaseFunc.cpp" />
+    <ClCompile Include="logfile.cpp" />
+    <ClCompile Include="MemBucket.cpp" />
+    <ClCompile Include="MyHeap.cpp" />
+    <ClCompile Include="IniFile.cpp" />
+    <ClCompile Include="ThreadBase.cpp" />
+    <ClCompile Include="TimeOut.cpp" />
+    <ClCompile Include="FileStream.cpp" />
+    <ClCompile Include="Digest.cpp" />
+    <ClCompile Include="AuthCoder.cpp" />
+    <ClCompile Include="LinkCipher.cpp" />
+    <ClCompile Include="VarType.cpp" />
+    <ClCompile Include="NetStringPacker.cpp" />
+    <ClCompile Include="MyCriticalSection.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="common.h" />
+    <ClInclude Include="BaseType.h" />
+    <ClInclude Include="CacheFile.h" />
+    <ClInclude Include="StackDump.h" />
+    <ClInclude Include="BaseFunc.h" />
+    <ClInclude Include="logfile.h" />
+    <ClInclude Include="MyHeap.h" />
+    <ClInclude Include="MyStack.h" />
+    <ClInclude Include="IniFile.h" />
+    <ClInclude Include="T_SingleMap.h" />
+    <ClInclude Include="ThreadBase.h" />
+    <ClInclude Include="VarType.h" />
+    <ClInclude Include="TimeOut.h" />
+    <ClInclude Include="FileStream.h" />
+    <ClInclude Include="Digest.h" />
+    <ClInclude Include="AuthCoder.h" />
+    <ClInclude Include="LinkCipher.h" />
+    <ClInclude Include="NetStringPacker.h" />
+    <ClInclude Include="MyCriticalSection.h" />
+    <ClInclude Include="mycom.h" />
+    <ClInclude Include="Array.h" />
+    <ClInclude Include="MemBucket.h" />
+    <ClInclude Include="MyArray.h" />
+    <ClInclude Include="TickOver.h" />
+    <ClInclude Include="AutoLink.h" />
+    <ClInclude Include="AutoLinkSet.h" />
+    <ClInclude Include="AutoPtr.h" />
+    <ClInclude Include="GameObjOrderSet.h" />
+    <ClInclude Include="GameObjSet.h" />
+    <ClInclude Include="I_GameObjSet.h" />
+    <ClInclude Include="Index.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

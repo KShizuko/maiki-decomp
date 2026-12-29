@@ -1,0 +1,83 @@
+#if !defined(AFX_MSGTEAM_H__3E7E3CFB_3522_4444_941B_BFDCABD1EFB7__INCLUDED_)
+#define AFX_MSGTEAM_H__3E7E3CFB_3522_4444_941B_BFDCABD1EFB7__INCLUDED_
+
+#if _MSC_VER > 1000
+#pragma once
+#endif
+
+#include "NetMsg.h"
+
+enum
+{
+	_MSGTEAM_CREATE				=	0,
+	_MSGTEAM_APPLYJOIN			=	1,
+	_MSGTEAM_LEAVE				=	2,
+	_MSGTEAM_ACCEPTINVITE		=	3,
+
+	_MSGTEAM_INVITE				=	4,
+	_MSGTEAM_AGREEJOIN			=	5,
+	_MSGTEAM_DISMISS			=	6,
+	_MSGTEAM_KICKOUT			=	7,
+	_MSGTEAM_CLOSETEAM			=	8,
+	_MSGTEAM_OPENTEAM			=	9,
+
+	_MSGTEAM_CLOSEMONEYACCESS	=	10,
+	_MSGTEAM_OPENMONEYACCESS	=	11,
+	_MSGTEAM_CLOSEITEMACCESS	=	12,
+	_MSGTEAM_OPENITEMACCESS		=	13,
+	_MSGTEAM_CLOSEGEMACCESS		=   15,
+	_MSGTEAM_OPENGEMACCESS		=   16,
+	_MSGTEAM_CLOSEEUDEMONACCESS	=	17,
+	_MSGTEAM_OPENEUDEMONACCESS	=	18,
+	_MSGTEAM_CLOSEEQUIPACCESS	=	19,
+	_MSGTEAM_OPENEQUIPACCESS	=	20,
+	_MSGTEAM_PROMOTELEADER		=	21,
+	_MSGTEAM_PROMOTELEADER_TO_CLIENT	=	22,
+	_MSGTEAM_LEADERLEAVE		=	23,
+	_MSGTEAM_CLOSEAUTOINVITE	=	24,
+	_MSGTEAM_OPENAUTOINVITE		=	25,
+	_MSGTEAM_CLOSEAUTOJOIN		=	28,
+	_MSGTEAM_OPENAUTOJOIN		=	29,
+	_MSGTEAM_XP_TOTAL_EXP		=	30,
+	_MSGTEAM_XP_EXP_SHARE_INFO	=	31,
+	_MSGTEAM_APPLYJOIN_REMOTE	=	34,
+	_MSGTEAM_ACCEPTINVITE_REMOTE=	35,
+	_MSGTEAM_INVITE_REMOTE		=	36,
+	_MSGTEAM_AGREEJOIN_REMOTE	=	37,
+};
+
+class CMsgTeam : public CNetMsg
+{
+public:
+	CMsgTeam();
+	virtual ~CMsgTeam();
+
+public:
+	BOOL	Create	(char* pbufMsg, DWORD dwMsgSize);
+
+	void	Process	(void* pInfo);
+	BOOL	Create	(OBJID idPlayer, int nAction);
+	BOOL	CreateExpShare	();
+	BOOL	Append	(OBJID idMember, __int64 i64Share);
+	bool	CreateXpTotalExp(__int64 i64Exp);
+private:
+	typedef struct
+	{
+		MSGHEAD_DEFINE
+
+		unsigned short	unAction;
+		unsigned short	usAmount;
+		OBJID			idPlayer;
+		DWORD			dwExpHigh;
+	}MSG_Info;
+	typedef struct
+	{
+		OBJID			idMember;
+		DWORD			dwShareLow;
+		DWORD			dwShareHigh;
+	}MSG_XPSHARE;
+
+	MSG_Info* m_pInfo;
+};
+
+#endif

@@ -1,0 +1,179 @@
+#include "MsgAuction.h"
+#include "Auction.h"
+#include "MapGroup.h"
+#include "npc.h"
+#include "MsgItemInfo.h"
+#include "User.h"
+#include "UserManager.h"
+#include "RoleManager.h"
+#include "GameMap.h"
+#include "Package.h"
+#include "Item.h"
+
+const OBJID	ID_AUCTION_NPC	= 1900;
+
+CMsgAuction::CMsgAuction()
+{
+	this->Init();
+	m_pInfo	= (MSG_Info *)m_bufMsg;
+	m_StrPacker.SetBuf(m_pInfo->szName, _MAX_MSGSIZE-sizeof(MSG_Info)+sizeof(OBJID));
+}
+
+CMsgAuction::~CMsgAuction()
+{
+
+}
+BOOL CMsgAuction::Create(char* szName,OBJID idItem,  DWORD dwValue,int nAuction)
+{
+	this->Init();
+
+	m_unMsgType	=_MSG_AUCTION;
+	m_pInfo->idItem = idItem;
+	m_pInfo->dwValue = dwValue;
+	m_pInfo->nAuction = nAuction;
+	m_StrPacker.AddString(szName);
+	m_unMsgSize	=sizeof(MSG_Info)-sizeof(OBJID)+m_StrPacker.GetSize();
+	return true;
+}
+BOOL CMsgAuction::Create(OBJID dwData, int dwValue,int nAuction)
+{
+	this->Init();
+
+	m_unMsgType	=_MSG_AUCTION;
+	{
+		m_pInfo->dwData = dwData;
+		m_pInfo->dwValue = dwValue;
+	}
+	m_pInfo->nAuction = nAuction;
+	m_unMsgSize	=sizeof(MSG_Info);
+	return true;
+}
+
+BOOL CMsgAuction::Create(char* pbufMsg, DWORD dwMsgSize)
+{
+	if (!CNetMsg::Create(pbufMsg, dwMsgSize))
+		return false;
+
+	if(_MSG_AUCTION != this->GetType())
+		return false;
+
+	return true;
+}
+void CMsgAuction::Process(void* pInfo)
+{
+#ifdef _MSGDEBUG
+	::LogMsg("Process CMsgAuction, id:%u", m_pInfo->idItem);
+#endif
+	CUserPtr pUser = UserManager()->GetUser(this);
+    CNpc* pNpc;
+	if (pUser)
+	{
+		CGameMap* pMap = pUser->GetMap();
+		if(pMap && (pMap->GetType() & 0x00100000) != 0)
+			return;
+		switch(m_pInfo->nAuction)
+		{
+		case AUCTION_ADD:
+			{
+			if(!pUser->GetMap()->QueryObj(pUser->GetPosX(), pUser->GetPosY(), OBJ_NPC, m_pInfo->idNpc, IPP_OF(pNpc)))
+				return ;
+			if(!pNpc->IsAuctionNpc())
+				return;
+   			int count = pUser->GetAuctionPackageAmount(ID_AUCTION_NPC, ITEMPOSITION_AUCTION_STORAGE);
+			if(count < PACKAGE_AUCTION_LIMIT)
+			{
+				CItem *pTemp = NULL;
+				for(int i = 0;i < pNpc->QueryAuction()->QueryPackage()->GetAmount();i++)
+				{
+					pTemp = pNpc->QueryAuction()->QueryPackage()->GetItemByIndex(i);
+					if( pTemp && pTemp->GetInt(ITEMDATA_PLAYERID) == pUser->GetID())
+						if(++count >= PACKAGE_AUCTION_LIMIT)
+							break;
+				}
+			}
+			if(count >= PACKAGE_AUCTION_LIMIT)
+			{
+				pUser->SendSysMsg(STR_AUCTION_PACKAGE_FULL);
+				return ;
+			}
+			if(!pUser->CheckSecondPassword())
+				return;
+			pNpc->QueryAuction()->JoinAuction(pUser->GetID(),m_pInfo->idItem ,m_pInfo->dwValue,Database());
+			}
+			break;
+		case AUCTION_BID:
+			{
+			if(pUser->GetMoneySaved() < (I64)m_pInfo->dwValue)
+			{
+				pUser->SendSysMsg(STR_AUCTION_LESS_MONEY_SAVED);
+				return ;
+			}
+			IRole* pRole = RoleManager()->QueryRole(ID_AUCTION_NPC);
+			CHECK(pRole && pRole->QueryObj(OBJ_NPC, IPP_OF(pNpc)));
+			if(!pNpc->IsAuctionNpc())
+				return;
+			int count = pUser->GetAuctionPackageAmount(ID_AUCTION_NPC, ITEMPOSITION_AUCTION_STORAGE);
+			if(count < PACKAGE_AUCTION_LIMIT)
+			{
+				CItem *pTemp = NULL;
+				for(int i = 0;i < pNpc->QueryAuction()->QueryPackage()->GetAmount();i++)
+				{
+					pTemp = pNpc->QueryAuction()->QueryPackage()->GetItemByIndex(i);
+					if( pTemp && pTemp->GetInt(ITEMDATA_PLAYERID) == pUser->GetID())
+						if(++count >= PACKAGE_AUCTION_LIMIT)
+							break;
+				}
+			}
+			if(count >= PACKAGE_AUCTION_LIMIT)
+			{
+				pUser->SendSysMsg(STR_AUCTION_PACKAGE_FULL1);
+				return ;
+			}
+			if(!pUser->CheckSecondPassword())
+				return;
+			DEBUG_TRY
+			pNpc->QueryAuction()->ShoutPrice(m_pInfo->idItem,pUser->GetID(),m_pInfo->dwValue);
+			DEBUG_CATCH("ShoutPrice")
+			}
+			break;
+		case AUCTION_ITEM_INFO:
+			{
+			IRole* pRole = RoleManager()->QueryRole(ID_AUCTION_NPC);
+			CHECK(pRole && pRole->QueryObj(OBJ_NPC, IPP_OF(pNpc)));
+			if(!pNpc->IsAuctionNpc())
+				return;
+			DEBUG_TRY
+			pNpc->QueryAuction()->SendAuctionItemInfo(pUser->GetID(),m_pInfo->idItem, 0);
+			DEBUG_CATCH("AUCTION Get ItemInfo ERROR!");
+			}
+			break;
+		case AUCTION_ITEM_INFO_EUDEMON:
+			{
+			IRole* pRole = RoleManager()->QueryRole(ID_AUCTION_NPC);
+			CHECK(pRole && pRole->QueryObj(OBJ_NPC, IPP_OF(pNpc)));
+			if(!pNpc->IsAuctionNpc())
+				return;
+			DEBUG_TRY
+			pNpc->QueryAuction()->SendAuctionItemInfo(pUser->GetID(),m_pInfo->idItem, 5);
+			DEBUG_CATCH("AUCTION Get ItemInfo ERROR!");
+			}
+			break;
+		case AUCTION_ITEM_INFO_NPC:
+			{
+			IRole* pRole = RoleManager()->QueryRole(m_pInfo->idNpc);
+			if(!pRole)
+				return;
+			if(!pRole->QueryObj(OBJ_NPC, IPP_OF(pNpc)))
+				return;
+			if(!pNpc->IsAuctionNpc())
+				return;
+			DEBUG_TRY
+			pNpc->QueryAuction()->SendAuctionItemInfo(pUser->GetID(),m_pInfo->idItem, 6);
+			DEBUG_CATCH("AUCTION Get ItemInfo ERROR!");
+			}
+			break;
+		default:
+			ASSERT(!"CMsgAuction");
+		}
+	}
+}

@@ -1,0 +1,34 @@
+#ifndef	MSGQUERYFEE_HA
+#define MSGQUERYFEE_HA
+
+#if _MSC_VER > 1000
+#pragma once
+#endif
+
+#include "NetMsg.h"
+
+class CMsgQueryFee_A : public CNetMsg
+{
+public:
+	CMsgQueryFee_A();
+	virtual ~CMsgQueryFee_A();
+
+	BOOL	Create	(OBJID idAccount, unsigned char ucType, DWORD dwData, int nTime);
+
+public:
+	void			Process		(void* pInfo);
+
+	typedef struct{
+		MSGHEAD_DEFINE
+
+		OBJID			idAccount;
+		DWORD			dwData;
+		int				nTime;
+		unsigned char	ucType;
+	}MSG_Info;
+
+	MSG_Info*	m_pInfo;
+
+};
+
+#endif

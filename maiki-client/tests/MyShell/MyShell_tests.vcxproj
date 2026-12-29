@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-0006-4000-8000-000000000006}</ProjectGuid>
+    <RootNamespace>MyShell_tests</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectSubType>NativeUnitTestProject</ProjectSubType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(MaikiRoot)src\MyShell;$(MaikiRoot)src\3DRole;$(MaikiRoot)src\3DRole\Network;$(MaikiRoot)src\3DGameMap;$(MaikiRoot)src\BaseCode;$(MaikiRoot)src\graphic;$(MaikiRoot)src\GraphicData;$(MaikiRoot)src\GameData;$(MaikiRoot)src\Role3D;$(MaikiRoot)src\RoleView;$(MaikiRoot)src\C3_CORE_DLL\include;$(MaikiRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <UseFullPaths>true</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(MaikiRoot)bin\$(Configuration)\graphic.lib;$(MaikiRoot)bin\$(Configuration)\GraphicData.lib;$(MaikiRoot)bin\$(Configuration)\GameData.lib;$(MaikiRoot)bin\$(Configuration)\Role3D.lib;$(MaikiRoot)bin\$(Configuration)\RoleView.lib;$(MaikiRoot)bin\$(Configuration)\C3_CORE_DLL.lib;$(MaikiRoot)bin\$(Configuration)\NDsound.lib;$(MaikiRoot)bin\$(Configuration)\Chat.lib;ws2_32.lib;winmm.lib;dinput8.lib;dxguid.lib;wininet.lib;imm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)ini" mkdir "$(OutDir)ini"
+copy /Y "$(ProjectDir)fixtures\ini\LevelExp.dat" "$(OutDir)ini\LevelExp.dat" &gt;nul</Command>
+      <Message>Copying the hero's level-table fixture beside the tests</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MyShell\ClientLib.vcxproj">
+      <Project>{A1B2C3D4-0007-4000-8000-000000000007}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\GraphicData\GraphicData.vcxproj">
+      <Project>{A1B2C3D4-000C-4000-8000-00000000000C}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\GameData\GameData.vcxproj">
+      <Project>{A1B2C3D4-000E-4000-8000-00000000000E}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\Role3D\Role3D.vcxproj">
+      <Project>{A1B2C3D4-0012-4000-8000-000000000012}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\RoleView\RoleView.vcxproj">
+      <Project>{A1B2C3D4-0014-4000-8000-000000000014}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\..\src\Chat\Chat.vcxproj">
+      <Project>{A1B2C3D4-001C-4000-8000-00000000001C}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="BaseFunc_tests.cpp" />
+    <ClCompile Include="GameMsg_tests.cpp" />
+    <ClCompile Include="NetMsg_tests.cpp" />
+    <ClCompile Include="FloatingStr_tests.cpp" />
+    <ClCompile Include="CharmRank_tests.cpp" />
+    <ClCompile Include="TeamSearch_tests.cpp" />
+    <ClCompile Include="Instruct_tests.cpp" />
+    <ClCompile Include="Nobility_tests.cpp" />
+    <ClCompile Include="CorpsWar_tests.cpp" />
+    <ClCompile Include="Counsellor_tests.cpp" />
+    <ClCompile Include="FeatureHub_tests.cpp" />
+    <ClCompile Include="MyGameDataImp_tests.cpp" />
+    <ClCompile Include="CastleManager_tests.cpp" />
+    <ClCompile Include="RecordMap_tests.cpp" />
+    <ClCompile Include="SynPrompt_tests.cpp" />
+    <ClCompile Include="AutoRun_tests.cpp" />
+    <ClCompile Include="SysTip_tests.cpp" />
+    <ClCompile Include="PotencyShare_tests.cpp" />
+    <ClCompile Include="Quiz_tests.cpp" />
+    <ClCompile Include="MateInTeam_tests.cpp" />
+    <ClCompile Include="DefShare_tests.cpp" />
+    <ClCompile Include="MonsterFace_tests.cpp" />
+    <ClCompile Include="SynTotem_tests.cpp" />
+    <ClCompile Include="PkGame_tests.cpp" />
+    <ClCompile Include="3DTextEffect_tests.cpp" />
+    <ClCompile Include="AniEffect_tests.cpp" />
+    <ClCompile Include="Role_tests.cpp" />
+    <ClCompile Include="EncryptData_tests.cpp" />
+    <ClCompile Include="Player_tests.cpp" />
+    <ClCompile Include="Magic_tests.cpp" />
+    <ClCompile Include="SayHello_tests.cpp" />
+    <ClCompile Include="Pet_tests.cpp" />
+    <ClCompile Include="Friend_tests.cpp" />
+    <ClCompile Include="Enemy_tests.cpp" />
+    <ClCompile Include="ContactPerson_tests.cpp" />
+    <ClCompile Include="HeroEudPurchase_tests.cpp" />
+    <ClCompile Include="HeroContactPerson_tests.cpp" />
+    <ClCompile Include="ItemData_tests.cpp" />
+    <ClCompile Include="2DMapObj_tests.cpp" />
+    <ClCompile Include="2DMapItem_tests.cpp" />
+    <ClCompile Include="Item_tests.cpp" />
+    <ClCompile Include="Trade_tests.cpp" />
+    <ClCompile Include="Package_tests.cpp" />
+    <ClCompile Include="Bank_tests.cpp" />
+    <ClCompile Include="WeaponSkill_tests.cpp" />
+    <ClCompile Include="TaskDialog_tests.cpp" />
+    <ClCompile Include="Team_tests.cpp" />
+    <ClCompile Include="Professional_tests.cpp" />
+    <ClCompile Include="Booth_tests.cpp" />
+    <ClCompile Include="BoothManager_tests.cpp" />
+    <ClCompile Include="BoothRecord_tests.cpp" />
+    <ClCompile Include="NetStringPacker_tests.cpp" />
+    <ClCompile Include="Bulletin_tests.cpp" />
+    <ClCompile Include="Realm_tests.cpp" />
+    <ClCompile Include="WanderNpc_tests.cpp" />
+    <ClCompile Include="Dummy_tests.cpp" />
+    <ClCompile Include="DiceManager_tests.cpp" />
+    <ClCompile Include="Check_tests.cpp" />
+    <ClCompile Include="MyTimer_tests.cpp" />
+    <ClCompile Include="MyIni_tests.cpp" />
+    <ClCompile Include="Hero_tests.cpp" />
+    <ClCompile Include="LifeSkill_tests.cpp" />
+    <ClCompile Include="MagicEffect_tests.cpp" />
+    <ClCompile Include="GamePlayerSet_tests.cpp" />
+    <ClCompile Include="Entrance_tests.cpp" />
+    <ClCompile Include="MsgAction_tests.cpp" />
+    <ClCompile Include="MsgInteract_tests.cpp" />
+    <ClCompile Include="MsgWalk_tests.cpp" />
+    <ClCompile Include="Msg1119_tests.cpp" />
+    <ClCompile Include="Msg1128_tests.cpp" />
+    <ClCompile Include="BitIdSet_tests.cpp" />
+    <ClCompile Include="ItemPackage_tests.cpp" />
+    <ClCompile Include="MsgCombat_tests.cpp" />
+    <ClCompile Include="NewMessages_tests.cpp" />
+    <ClCompile Include="MsgPath_tests.cpp" />
+    <ClCompile Include="Msg1118_tests.cpp" />
+    <ClCompile Include="MsgMercenary_tests.cpp" />
+    <ClCompile Include="Msg1126_tests.cpp" />
+    <ClCompile Include="HeroSchool_tests.cpp" />
+    <ClCompile Include="MsgItemAttrib_tests.cpp" />
+    <ClCompile Include="MsgTaskList_tests.cpp" />
+    <ClCompile Include="MsgEudPackage_tests.cpp" />
+    <ClCompile Include="MsgEudemonInfo_tests.cpp" />
+    <ClCompile Include="MsgMagicIntone_tests.cpp" />
+    <ClCompile Include="MsgEudemonAttrib_tests.cpp" />
+    <ClCompile Include="MsgTeamMemberInfo_tests.cpp" />
+    <ClCompile Include="MsgMapItem_tests.cpp" />
+    <ClCompile Include="ExeSum_tests.cpp" />
+    <ClCompile Include="MsgName_tests.cpp" />
+    <ClCompile Include="MsgSyndicate_tests.cpp" />
+    <ClCompile Include="MsgNpcInfo_tests.cpp" />
+    <ClCompile Include="MsgNpc_tests.cpp" />
+    <ClCompile Include="MsgItem_tests.cpp" />
+    <ClCompile Include="MsgPackage_tests.cpp" />
+    <ClCompile Include="MsgGemEmbed_tests.cpp" />
+    <ClCompile Include="MsgDataArray_tests.cpp" />
+    <ClCompile Include="MsgDice_tests.cpp" />
+    <ClCompile Include="MsgFriend_tests.cpp" />
+    <ClCompile Include="MsgTeam_tests.cpp" />
+    <ClCompile Include="MsgBoard_tests.cpp" />
+    <ClCompile Include="MsgTaskDialog_tests.cpp" />
+    <ClCompile Include="MsgFriendInfo_tests.cpp" />
+    <ClCompile Include="MsgTime_tests.cpp" />
+    <ClCompile Include="MsgPetInfo_tests.cpp" />
+    <ClCompile Include="MsgSynMemberInfo_tests.cpp" />
+    <ClCompile Include="MsgMapInfo_tests.cpp" />
+    <ClCompile Include="MsgNpcInfoEx_tests.cpp" />
+    <ClCompile Include="MsgItemInfoEx_tests.cpp" />
+    <ClCompile Include="MsgSyndicateAttributeInfo_tests.cpp" />
+    <ClCompile Include="MsgMagicInfo_tests.cpp" />
+    <ClCompile Include="MsgMagicEffect_tests.cpp" />
+    <ClCompile Include="MsgFlushExp_tests.cpp" />
+    <ClCompile Include="MsgWeather_tests.cpp" />
+    <ClCompile Include="MsgTeamMember_tests.cpp" />
+    <ClCompile Include="MsgTeamPos_tests.cpp" />
+    <ClCompile Include="MsgConnect_tests.cpp" />
+    <ClCompile Include="MsgLoginReply_tests.cpp" />
+    <ClCompile Include="MsgWeaponSkill_tests.cpp" />
+    <ClCompile Include="MsgTrade_tests.cpp" />
+    <ClCompile Include="MsgUserAttrib_tests.cpp" />
+    <ClCompile Include="MsgItemInfo_tests.cpp" />
+    <ClCompile Include="MsgUserInfo_tests.cpp" />
+    <ClCompile Include="MsgTick_tests.cpp" />
+    <ClCompile Include="MsgPlayer_tests.cpp" />
+    <ClCompile Include="MsgLogin_tests.cpp" />
+    <ClCompile Include="AllMsg_tests.cpp" />
+    <ClCompile Include="Radar_tests.cpp" />
+    <ClCompile Include="MapLayer_tests.cpp" />
+    <ClCompile Include="2DMapCoverObj_tests.cpp" />
+    <ClCompile Include="Layer_tests.cpp" />
+    <ClCompile Include="2DMapTerrainObjPart_tests.cpp" />
+    <ClCompile Include="2DMapTerrainObj_tests.cpp" />
+    <ClCompile Include="3DMapObj_tests.cpp" />
+    <ClCompile Include="3DMapEffect_tests.cpp" />
+    <ClCompile Include="MapSound_tests.cpp" />
+    <ClCompile Include="InteractiveLayer_tests.cpp" />
+    <ClCompile Include="PuzzleBmp_tests.cpp" />
+    <ClCompile Include="2DMapRegion_tests.cpp" />
+    <ClCompile Include="AoxPuzzle_tests.cpp" />
+    <ClCompile Include="CastleMapObjManager_tests.cpp" />
+    <ClCompile Include="SceneEffect_tests.cpp" />
+    <ClCompile Include="2DMapCastleItem_tests.cpp" />
+    <ClCompile Include="TerrainLayer_tests.cpp" />
+    <ClCompile Include="MapItemManager_tests.cpp" />
+    <ClCompile Include="MagicEffectManager_tests.cpp" />
+    <ClCompile Include="TerrainEffectManager_tests.cpp" />
+    <ClCompile Include="IInfoView_tests.cpp" />
+    <ClCompile Include="InfoViewManager_tests.cpp" />
+    <ClCompile Include="TerrainObjManager_tests.cpp" />
+    <ClCompile Include="3DGameMap_tests.cpp" />
+    <ClCompile Include="AStar_tests.cpp" />
+    <ClCompile Include="CastleObjSet_tests.cpp" />
+    <ClCompile Include="CastleUnitSet_tests.cpp" />
+    <ClCompile Include="Register_tests.cpp" />
+    <ClCompile Include="ShopData_tests.cpp" />
+    <ClCompile Include="Shop_tests.cpp" />
+    <ClCompile Include="firebug_tests.cpp" />
+    <ClCompile Include="cloud_tests.cpp" />
+    <ClCompile Include="weather_tests.cpp" />
+    <ClCompile Include="airbubble_tests.cpp" />
+    <ClCompile Include="SkyLayer_tests.cpp" />
+    <ClCompile Include="SkyRose_tests.cpp" />
+    <ClCompile Include="Rose_tests.cpp" />
+    <ClCompile Include="PatternRose_tests.cpp" />
+    <ClCompile Include="FloorLayer_tests.cpp" />
+    <ClCompile Include="ImgNumCounter_tests.cpp" />
+    <ClCompile Include="3DSimpleRole_tests.cpp" />
+    <ClCompile Include="Physics_tests.cpp" />
+    <ClCompile Include="3DMapSimpleObj_tests.cpp" />
+    <ClCompile Include="StringInfoView_tests.cpp" />
+    <ClCompile Include="AniInfoView_tests.cpp" />
+    <ClCompile Include="2DMapPuzzleObj_tests.cpp" />
+    <ClCompile Include="SurfaceLayer_tests.cpp" />
+    <ClCompile Include="3DMagicMapItem_tests.cpp" />
+    <ClCompile Include="2DMapSceneObj_tests.cpp" />
+    <ClCompile Include="SceneLayer_tests.cpp" />
+    <ClCompile Include="MyShell_tests.cpp" />
+    <ClCompile Include="MyButton_tests.cpp" />
+    <ClCompile Include="MyPackButton_tests.cpp" />
+    <ClCompile Include="TestStatic_tests.cpp" />
+    <ClCompile Include="MyCheck_tests.cpp" />
+    <ClCompile Include="FontScale_tests.cpp" />
+    <ClCompile Include="MyDialog_tests.cpp" />
+    <ClCompile Include="MfcText_tests.cpp" />
+    <ClCompile Include="..\..\src\MyShell\MfcText.cpp" />
+    <ClCompile Include="MyScrollButton_tests.cpp" />
+    <ClCompile Include="MyCombo_tests.cpp" />
+    <ClCompile Include="MyEdit_tests.cpp" />
+    <ClCompile Include="MyEditRect_tests.cpp" />
+    <ClCompile Include="MyGrid_tests.cpp" />
+    <ClCompile Include="MyImage_tests.cpp" />
+    <ClCompile Include="MyList_tests.cpp" />
+    <ClCompile Include="MyTreeList_tests.cpp" />
+    <ClCompile Include="FieldTips_tests.cpp" />
+    <ClCompile Include="MyProgress_tests.cpp" />
+    <ClCompile Include="MySlider_tests.cpp" />
+    <ClCompile Include="MyStatic_tests.cpp" />
+    <ClCompile Include="GameInput_tests.cpp" />
+    <ClCompile Include="WebBrowser_tests.cpp" />
+    <ClCompile Include="WMPPlayer4_tests.cpp" />
+    <ClCompile Include="DlgLogo_tests.cpp" />
+    <ClCompile Include="DlgRoleRegist_tests.cpp" />
+    <ClCompile Include="FlashStandIn_tests.cpp" />
+    <ClCompile Include="RoleRegistData_tests.cpp" />
+    <ClCompile Include="LoginData_tests.cpp" />
+    <ClCompile Include="DlgDiceList_tests.cpp" />
+    <ClCompile Include="DlgFacState_tests.cpp" />
+    <ClCompile Include="DlgHawk_tests.cpp" />
+    <ClCompile Include="DlgOther_tests.cpp" />
+    <ClCompile Include="MenuGroup_tests.cpp" />
+    <ClCompile Include="MenuGroupInfo_tests.cpp" />
+    <ClCompile Include="DlgGroupInfo_tests.cpp" />
+    <ClCompile Include="DlgHead_tests.cpp" />
+    <ClCompile Include="DlgIdentify_tests.cpp" />
+    <ClCompile Include="DlgInvest_tests.cpp" />
+    <ClCompile Include="DlgInvestMoney_tests.cpp" />
+    <ClCompile Include="DlgKnightage_tests.cpp" />
+    <ClCompile Include="DlgKnightageBase_tests.cpp" />
+    <ClCompile Include="DlgKnightageMemList_tests.cpp" />
+    <ClCompile Include="DlgTitleBar_tests.cpp" />
+    <ClCompile Include="MenuTalk_tests.cpp" />
+    <ClCompile Include="DlgMsgSend_tests.cpp" />
+    <ClCompile Include="DlgHelp_tests.cpp" />
+    <ClCompile Include="DlgInsHelp_tests.cpp" />
+    <ClCompile Include="DlgEnmState_tests.cpp" />
+    <ClCompile Include="DlgFrdState_tests.cpp" />
+    <ClCompile Include="DlgEnemy_tests.cpp" />
+    <ClCompile Include="DlgMpcGoods_tests.cpp" />
+    <ClCompile Include="DlgMsg_tests.cpp" />
+    <ClCompile Include="DlgNorMsg_tests.cpp" />
+    <ClCompile Include="DlgMsgReceive_tests.cpp" />
+    <ClCompile Include="DlgNpcBuy_tests.cpp" />
+    <ClCompile Include="DlgFriend_tests.cpp" />
+    <ClCompile Include="DlgAct_tests.cpp" />
+    <ClCompile Include="DlgAddAuction_tests.cpp" />
+    <ClCompile Include="DlgAffinity_tests.cpp" />
+    <ClCompile Include="DlgAucPackage_tests.cpp" />
+    <ClCompile Include="DlgBidAuction_tests.cpp" />
+    <ClCompile Include="DlgBigmap_tests.cpp" />
+    <ClCompile Include="DlgBillboardAdd_tests.cpp" />
+    <ClCompile Include="DlgBillboardList_tests.cpp" />
+    <ClCompile Include="DlgBoothInfo_tests.cpp" />
+    <ClCompile Include="DlgBoothMoney_tests.cpp" />
+    <ClCompile Include="DlgBoothPurchase_tests.cpp" />
+    <ClCompile Include="DlgChannel_tests.cpp" />
+    <ClCompile Include="DlgImprove_tests.cpp" />
+    <ClCompile Include="DlgNpcFace_tests.cpp" />
+    <ClCompile Include="DlgNpcHair_tests.cpp" />
+    <ClCompile Include="DlgOfflineExercise_tests.cpp" />
+    <ClCompile Include="DlgPigeonQueue_tests.cpp" />
+    <ClCompile Include="DlgPlayerTaskList_tests.cpp" />
+    <ClCompile Include="DlgPlayerTaskView_tests.cpp" />
+    <ClCompile Include="DlgDepot_tests.cpp" />
+    <ClCompile Include="DlgMarketRepair_tests.cpp" />
+    <ClCompile Include="DlgMercenary_tests.cpp" />
+    <ClCompile Include="DlgMercenaryMission_tests.cpp" />
+    <ClCompile Include="DlgMipmap_tests.cpp" />
+    <ClCompile Include="DlgMonster_tests.cpp" />
+    <ClCompile Include="DlgMonsterBook_tests.cpp" />
+    <ClCompile Include="DlgMonsterDetail_tests.cpp" />
+    <ClCompile Include="DlgMonsterDetail2_tests.cpp" />
+    <ClCompile Include="DlgMonsterDrop_tests.cpp" />
+    <ClCompile Include="DlgMonsterEvolve_tests.cpp" />
+    <ClCompile Include="DlgMonsterExpCrystal_tests.cpp" />
+    <ClCompile Include="DlgMonsterHatch_tests.cpp" />
+    <ClCompile Include="DlgMonsterHeads_tests.cpp" />
+    <ClCompile Include="DlgMonsterImprove_tests.cpp" />
+    <ClCompile Include="DlgMonsterLuck_tests.cpp" />
+    <ClCompile Include="DlgMonsterMorph_tests.cpp" />
+    <ClCompile Include="DlgMonsterMorphResult_tests.cpp" />
+    <ClCompile Include="DlgMonsterNewLife_tests.cpp" />
+    <ClCompile Include="DlgMonsterNewTalent_tests.cpp" />
+    <ClCompile Include="DlgMonsterNpc_tests.cpp" />
+    <ClCompile Include="DlgMonsterScoreBase_tests.cpp" />
+    <ClCompile Include="DlgMonsterScoreGrow_tests.cpp" />
+    <ClCompile Include="DlgMonsterScoreQuality_tests.cpp" />
+    <ClCompile Include="DlgMonsterSkill_tests.cpp" />
+    <ClCompile Include="DlgMonsterStorage_tests.cpp" />
+    <ClCompile Include="DlgMonsterTalent_tests.cpp" />
+    <ClCompile Include="DlgMonsterScore_tests.cpp" />
+    <ClCompile Include="DlgGroup_tests.cpp" />
+    <ClCompile Include="DlgEmbed_tests.cpp" />
+    <ClCompile Include="DlgTrade_tests.cpp" />
+    <ClCompile Include="DlgLog_tests.cpp" />
+    <ClCompile Include="MsgRegister_tests.cpp" />
+    <ClCompile Include="DlgRoleCreate_tests.cpp" />
+    <ClCompile Include="DlgNpcEquip_tests.cpp" />
+    <ClCompile Include="DlgSetup_tests.cpp" />
+    <ClCompile Include="DlgTask_tests.cpp" />
+    <ClCompile Include="DlgTaskInfo_tests.cpp" />
+    <ClCompile Include="DlgTaskItem_tests.cpp" />
+    <ClCompile Include="DlgTaskKiller_tests.cpp" />
+    <ClCompile Include="DlgTaskLog_tests.cpp" />
+    <ClCompile Include="DlgTaskMonster_tests.cpp" />
+    <ClCompile Include="DlgPlayerTaskGet_tests.cpp" />
+    <ClCompile Include="DlgTeamInvite_tests.cpp" />
+    <ClCompile Include="DlgTeamSearch_tests.cpp" />
+    <ClCompile Include="DlgCastleUpgrade_tests.cpp" />
+    <ClCompile Include="DlgTaskNotice_tests.cpp" />
+    <ClCompile Include="DlgToDoList_tests.cpp" />
+    <ClCompile Include="DlgToDoSummary_tests.cpp" />
+    <ClCompile Include="DlgCastleTaskBar_tests.cpp" />
+    <ClCompile Include="DlgCorpsWar_tests.cpp" />
+    <ClCompile Include="DlgReviveChoice_tests.cpp" />
+    <ClCompile Include="DlgGetMagicStone_tests.cpp" />
+    <ClCompile Include="DlgNobilityTop_tests.cpp" />
+    <ClCompile Include="DlgNobilityList_tests.cpp" />
+    <ClCompile Include="DlgNobilityDonate_tests.cpp" />
+    <ClCompile Include="DlgCastleBuild_tests.cpp" />
+    <ClCompile Include="DlgLay_tests.cpp" />
+    <ClCompile Include="DlgCorpsNotice_tests.cpp" />
+    <ClCompile Include="DlgCastleBuildingList_tests.cpp" />
+    <ClCompile Include="DlgCastleDecoration_tests.cpp" />
+    <ClCompile Include="DlgCastleEnter_tests.cpp" />
+    <ClCompile Include="DlgPwdCardActivate_tests.cpp" />
+    <ClCompile Include="DlgExitConfirm_tests.cpp" />
+    <ClCompile Include="DlgStoneShop_tests.cpp" />
+    <ClCompile Include="DlgCastleBuildingInfo_tests.cpp" />
+    <ClCompile Include="DlgBattleHint_tests.cpp" />
+    <ClCompile Include="DlgCorpsAffiche_tests.cpp" />
+    <ClCompile Include="DlgCorpsAdBoard_tests.cpp" />
+    <ClCompile Include="DlgCorpsAd_tests.cpp" />
+    <ClCompile Include="DlgCorpsAdBid_tests.cpp" />
+    <ClCompile Include="DlgCorpsAdAmend_tests.cpp" />
+    <ClCompile Include="DlgCorpsAdIncome_tests.cpp" />
+    <ClCompile Include="DlgGmAppeal_tests.cpp" />
+    <ClCompile Include="DlgRoleResume_tests.cpp" />
+    <ClCompile Include="DlgRoleResumeErr_tests.cpp" />
+    <ClCompile Include="DlgVipShop_tests.cpp" />
+    <ClCompile Include="DlgVipLottery_tests.cpp" />
+    <ClCompile Include="DlgSeizeEntry_tests.cpp" />
+    <ClCompile Include="DlgSeizeEquip_tests.cpp" />
+    <ClCompile Include="DlgSeizeAward_tests.cpp" />
+    <ClCompile Include="DlgCastleScene_tests.cpp" />
+    <ClCompile Include="DlgRoseRank_tests.cpp" />
+    <ClCompile Include="DlgCorpsMemberList_tests.cpp" />
+    <ClCompile Include="DlgBoothAdvertise_tests.cpp" />
+    <ClCompile Include="DlgContribute_tests.cpp" />
+    <ClCompile Include="DlgBoothAdBar_tests.cpp" />
+    <ClCompile Include="DlgCorpsDiplomacy_tests.cpp" />
+    <ClCompile Include="DlgCorpsDonate_tests.cpp" />
+    <ClCompile Include="DlgCorpsRankChart_tests.cpp" />
+    <ClCompile Include="DlgCorpsTotem_tests.cpp" />
+    <ClCompile Include="DlgCorpsTotemDetail_tests.cpp" />
+    <ClCompile Include="DlgTotemCue_tests.cpp" />
+    <ClCompile Include="DlgCodeProAward_tests.cpp" />
+    <ClCompile Include="DlgInduct_tests.cpp" />
+    <ClCompile Include="DlgCoatTrade_tests.cpp" />
+    <ClCompile Include="DlgPetHuanSheng_tests.cpp" />
+    <ClCompile Include="DlgBoothTarget_tests.cpp" />
+    <ClCompile Include="DlgCastleManage_tests.cpp" />
+    <ClCompile Include="DlgCastleMapBuy_tests.cpp" />
+    <ClCompile Include="DlgCastleMapEnter_tests.cpp" />
+    <ClCompile Include="DlgMindCompete_tests.cpp" />
+    <ClCompile Include="DlgSynAppoint_tests.cpp" />
+    <ClCompile Include="DlgJanissary_tests.cpp" />
+    <ClCompile Include="DlgHuanSheng_tests.cpp" />
+    <ClCompile Include="DlgIPlandin_tests.cpp" />
+    <ClCompile Include="DlgItemLockList_tests.cpp" />
+    <ClCompile Include="DlgItemLockTip_tests.cpp" />
+    <ClCompile Include="DlgStarBreed_tests.cpp" />
+    <ClCompile Include="DlgStarOffer_tests.cpp" />
+    <ClCompile Include="DlgTraderApply_tests.cpp" />
+    <ClCompile Include="DlgEudemonOrb_tests.cpp" />
+    <ClCompile Include="DlgCardShow_tests.cpp" />
+    <ClCompile Include="DlgCardList_tests.cpp" />
+    <ClCompile Include="DlgExeSkillBook_tests.cpp" />
+    <ClCompile Include="DlgFamilyPrize_tests.cpp" />
+    <ClCompile Include="DlgExePeople_tests.cpp" />
+    <ClCompile Include="DlgEudemonName_tests.cpp" />
+    <ClCompile Include="DlgCandidate_tests.cpp" />
+    <ClCompile Include="DlgRetrieveNotice_tests.cpp" />
+    <ClCompile Include="DlgDifferentPlace_tests.cpp" />
+    <ClCompile Include="DlgPetAnima_tests.cpp" />
+    <ClCompile Include="DlgEPClaim_tests.cpp" />
+    <ClCompile Include="DlgReturnClaim_tests.cpp" />
+    <ClCompile Include="DlgCodeSubmit_tests.cpp" />
+    <ClCompile Include="DlgLostStore_tests.cpp" />
+    <ClCompile Include="DlgPortalRequire_tests.cpp" />
+    <ClCompile Include="DlgFriendShare_tests.cpp" />
+    <ClCompile Include="DlgTeleport_tests.cpp" />
+    <ClCompile Include="DlgTeleportList_tests.cpp" />
+    <ClCompile Include="DlgTeleportTimer_tests.cpp" />
+    <ClCompile Include="DlgCoachConfirm_tests.cpp" />
+    <ClCompile Include="DlgCoachTip_tests.cpp" />
+    <ClCompile Include="DlgEudemonRebirth_tests.cpp" />
+    <ClCompile Include="DlgTeamPrompt_tests.cpp" />
+    <ClCompile Include="DlgTeamList_tests.cpp" />
+    <ClCompile Include="DlgTutor_tests.cpp" />
+    <ClCompile Include="DlgSynOfficer_tests.cpp" />
+    <ClCompile Include="DlgBoothReckon_tests.cpp" />
+    <ClCompile Include="DlgShopChoose_tests.cpp" />
+    <ClCompile Include="DlgNewsChannel_tests.cpp" />
+    <ClCompile Include="DlgNewsList_tests.cpp" />
+    <ClCompile Include="DlgOfficerDatum_tests.cpp" />
+    <ClCompile Include="DlgSynColonel_tests.cpp" />
+    <ClCompile Include="DlgSynName_tests.cpp" />
+    <ClCompile Include="DlgTotemPotency_tests.cpp" />
+    <ClCompile Include="DlgFamilyMaps_tests.cpp" />
+    <ClCompile Include="DlgFamilyMaps2_tests.cpp" />
+    <ClCompile Include="DlgFamilyWarPrize_tests.cpp" />
+    <ClCompile Include="DlgOfferTaxis_tests.cpp" />
+    <ClCompile Include="DlgEudCheckIn_tests.cpp" />
+    <ClCompile Include="DlgTotemRegister_tests.cpp" />
+    <ClCompile Include="DlgTotemTips_tests.cpp" />
+    <ClCompile Include="ChatNotifyBar_tests.cpp" />
+    <ClCompile Include="DlgPotencyOther_tests.cpp" />
+    <ClCompile Include="DlgPotencyRank_tests.cpp" />
+    <ClCompile Include="DlgEudBook_tests.cpp" />
+    <ClCompile Include="DlgListPopup_tests.cpp" />
+    <ClCompile Include="DlgContributeRank_tests.cpp" />
+    <ClCompile Include="DlgEudWanted_tests.cpp" />
+    <ClCompile Include="DlgEudPurchaseAsk_tests.cpp" />
+    <ClCompile Include="DlgCodeEnter_tests.cpp" />
+    <ClCompile Include="DlgQueryCount_tests.cpp" />
+    <ClCompile Include="DlgVip_tests.cpp" />
+    <ClCompile Include="DlgEudemonRank_tests.cpp" />
+    <ClCompile Include="DlgPathFind_tests.cpp" />
+    <ClCompile Include="DlgHatchBatch_tests.cpp" />
+    <ClCompile Include="DlgHatchSoftKey_tests.cpp" />
+    <ClCompile Include="DlgTrusteeship_tests.cpp" />
+    <ClCompile Include="DlgTrusteeMorph_tests.cpp" />
+    <ClCompile Include="DlgEudPurchaseEdit_tests.cpp" />
+    <ClCompile Include="DlgEudPurchaseList_tests.cpp" />
+    <ClCompile Include="DlgShopAmount_tests.cpp" />
+    <ClCompile Include="DlgFamilyNotice_tests.cpp" />
+    <ClCompile Include="DlgEudSell_tests.cpp" />
+    <ClCompile Include="DlgEudPurchase_tests.cpp" />
+    <ClCompile Include="DlgEudPurchasePost_tests.cpp" />
+    <ClCompile Include="DlgEudPurchaseType_tests.cpp" />
+    <ClCompile Include="DlgSynPrompt_tests.cpp" />
+    <ClCompile Include="DlgFamilyWarPrompt_tests.cpp" />
+    <ClCompile Include="DlgFamilyWar_tests.cpp" />
+    <ClCompile Include="DlgCounsellor_tests.cpp" />
+    <ClCompile Include="DlgDragHandle_tests.cpp" />
+    <ClCompile Include="DlgPotencyTips_tests.cpp" />
+    <ClCompile Include="DlgEggExchange_tests.cpp" />
+    <ClCompile Include="DlgAdEdit_tests.cpp" />
+    <ClCompile Include="DlgAdItem_tests.cpp" />
+    <ClCompile Include="DlgTeacherBoard_tests.cpp" />
+    <ClCompile Include="DlgTboardList_tests.cpp" />
+    <ClCompile Include="DlgTboardDetial_tests.cpp" />
+    <ClCompile Include="DlgTaskUpItem_tests.cpp" />
+    <ClCompile Include="DlgXp_tests.cpp" />
+    <ClCompile Include="DlgQuery_Role_tests.cpp" />
+    <ClCompile Include="DlgQuery_RolePotency_tests.cpp" />
+    <ClCompile Include="DlgNpcBooth_tests.cpp" />
+    <ClCompile Include="DlgConfirm_tests.cpp" />
+    <ClCompile Include="DlgConverge_tests.cpp" />
+    <ClCompile Include="DlgCost_tests.cpp" />
+    <ClCompile Include="DlgCourtship_tests.cpp" />
+    <ClCompile Include="DlgCultivate_tests.cpp" />
+    <ClCompile Include="DlgDecide_tests.cpp" />
+    <ClCompile Include="DlgDelay_tests.cpp" />
+    <ClCompile Include="DlgEidolonRank_tests.cpp" />
+    <ClCompile Include="DlgEidolonRequest_tests.cpp" />
+    <ClCompile Include="DlgEidolonSac_tests.cpp" />
+    <ClCompile Include="DlgEmblemBuy_tests.cpp" />
+    <ClCompile Include="DlgEmotion_tests.cpp" />
+    <ClCompile Include="DlgEquip_tests.cpp" />
+    <ClCompile Include="DlgExpBall_tests.cpp" />
+    <ClCompile Include="StatusTip_tests.cpp" />
+    <ClCompile Include="NewsManager_tests.cpp" />
+    <ClCompile Include="StatusTips_tests.cpp" />
+    <ClCompile Include="DlgGemInlay_tests.cpp" />
+    <ClCompile Include="DlgGetAward_tests.cpp" />
+    <ClCompile Include="DlgGodBless_tests.cpp" />
+    <ClCompile Include="DlgSchoolList_tests.cpp" />
+    <ClCompile Include="DlgSellToken_tests.cpp" />
+    <ClCompile Include="DlgSetup_Chat_tests.cpp" />
+    <ClCompile Include="DlgSetup_Graph_tests.cpp" />
+    <ClCompile Include="DlgSetup_Hotkey_tests.cpp" />
+    <ClCompile Include="DlgSetup_Monster_tests.cpp" />
+    <ClCompile Include="DlgSetup_Music_tests.cpp" />
+    <ClCompile Include="DlgSkill_tests.cpp" />
+    <ClCompile Include="DlgSkill_SkillCombie_tests.cpp" />
+    <ClCompile Include="DlgSpecialRepair_tests.cpp" />
+    <ClCompile Include="DlgDice_tests.cpp" />
+    <ClCompile Include="DlgTalk_tests.cpp" />
+    <ClCompile Include="DlgTalkTarget_tests.cpp" />
+    <ClCompile Include="DlgTxtAction_tests.cpp" />
+    <ClCompile Include="DlgTyroHelp_tests.cpp" />
+    <ClCompile Include="DlgTyroHelpGuide_tests.cpp" />
+    <ClCompile Include="DlgMpcBooth_tests.cpp" />
+    <ClCompile Include="DlgLogin_tests.cpp" />
+    <ClCompile Include="HttpDownload_tests.cpp" />
+    <ClCompile Include="DlgQuery_tests.cpp" />
+    <ClCompile Include="DlgMain_tests.cpp" />
+    <ClCompile Include="MyShellDlg_tests.cpp" />
+    <ClCompile Include="BkWnd_tests.cpp" />
+    <ClCompile Include="RC5_321216_tests.cpp" />
+    <ClCompile Include="MD5_tests.cpp" />
+    <ClCompile Include="MD5Ex_tests.cpp" />
+    <ClCompile Include="StackWalk_tests.cpp" />
+    <ClCompile Include="TalkLinkCheck_tests.cpp" />
+    <ClCompile Include="ProcessProbe_tests.cpp" />
+    <ClCompile Include="TxtMsgSet_tests.cpp" />
+    <ClCompile Include="NetStringPacker_bodies_tests.cpp" />
+    <ClCompile Include="Package_bodies_tests.cpp" />
+    <ClCompile Include="TaskDialog_bodies_tests.cpp" />
+    <ClCompile Include="Path_bodies_tests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MyShell\MyShell.vcxproj">
+      <Project>{A1B2C3D4-0005-4000-8000-000000000005}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

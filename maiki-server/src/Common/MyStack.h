@@ -1,0 +1,25 @@
+#ifndef	MYSTACK_H
+#define MYSTACK_H
+
+#include "common.h"
+
+#pragma warning(disable:4786)
+#include <vector>
+using namespace std;
+
+template	< TYPENAME T >
+class CMyStack
+{
+public:
+	void	push(T obj)					{ m_set.push_back(obj); }
+	T		pop()						{ IF_OK(size()) { T obj = m_set.back(); m_set.pop_back(); return obj; } return T(); }
+	int		size()						{ return m_set.size(); }
+	void	clear()						{ m_set.clear(); }
+	T		operator[](int idx)			{ IF_OK(idx>=0 && idx<m_set.size()) return m_set[idx]; return T(); }
+	T		operator[](int idx) const	{ IF_OK(idx>=0 && idx<m_set.size()) return m_set[idx]; return T(); }
+protected:
+	typedef	vector<T>	STACK_SET;
+	STACK_SET			m_set;
+};
+
+#endif

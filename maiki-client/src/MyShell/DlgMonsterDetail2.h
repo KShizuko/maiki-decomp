@@ -1,0 +1,95 @@
+#if !defined(AFX_DLGMONSTERDETAIL2_H__INCLUDED_)
+#define AFX_DLGMONSTERDETAIL2_H__INCLUDED_
+
+#if _MSC_VER > 1000
+#pragma once
+#endif
+#include "MyDialog.h"
+#include "MyStatic.h"
+#include "MyImage.h"
+#include "MyButton.h"
+#include "MyProgress.h"
+#include "3DSimpleRole.h"
+
+class CDlgMonsterDetail2 : public CMyDialog
+{
+public:
+	CDlgMonsterDetail2(CWnd* pParent = NULL);
+	void Show(int x, int y);
+	void SetMonsterInfo(int nListType);
+
+	int		m_nMonster;
+	int		m_nListType;
+	CPoint	m_RolePnt;
+	C3DSimpleRole	m_SimpleRole;
+private:
+	BYTE	m_btDataF8;
+public:
+	BYTE	m_btDescribe;
+	CStringArray	m_setDesc;
+	int		m_nTurn;
+	int		m_nRotate;
+
+	enum { IDD = 416 };
+	CMyImage	m_ImgSpecial;
+	CMyImage	m_ImgSuspicious;
+	CMyImage	m_ImgUnbind;
+	CMyButton	m_BtnRegister;
+	CMyImage	m_ImgCrown;
+	CMyImage	m_ImgLocked;
+	CMyImage	m_ImgLock;
+	CMyImage	m_ImgType;
+	CMyImage	m_ImgBigBg;
+	CMyImage	m_Img111C;
+	CMyButton	m_BtnTurnR;
+	CMyButton	m_BtnTurnL;
+	CMyStatic	m_Sta808;
+	CMyImage	m_Img940;
+	CMyStatic	m_StaDesc;
+	CMyProgress	m_PrgExp;
+	CMyStatic	m_StaCommand;
+	CMyStatic	m_StaInitMagicDef;
+	CMyStatic	m_StaInitMagicAtk;
+	CMyStatic	m_StaLevel;
+	CMyStatic	m_StaIdent;
+	CMyStatic	m_StaLife;
+	CMyStatic	m_StaInitLife;
+	CMyStatic	m_StaInitDef;
+	CMyStatic	m_Sta167C;
+	CMyStatic	m_StaInitAtk;
+	CMyStatic	m_StaExp;
+	CMyStatic	m_StaHeadBg;
+	CMyStatic	m_StaName;
+	CMyButton	m_BtnRename;
+	CMyButton	m_BtnCollect;
+	CMyImage	m_ImgExpBg;
+	CMyImage	m_Img34FC;
+	CMyImage	m_ImgMood;
+	CMyImage	m_ImgBg1;
+	CMyImage	m_ImgBg2;
+	CMyImage	m_ImgBg3;
+	CMyImage	m_ImgBg4;
+private:
+	char	m_szPicture4D0[64];
+public:
+
+	public:
+	virtual BOOL PreTranslateMessage(MSG* pMsg);
+	protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
+	virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
+
+protected:
+
+	afx_msg void OnBtnRename();
+	afx_msg void OnBtnTurnR();
+	afx_msg void OnBtnTurnL();
+	afx_msg void OnImgCrown();
+	afx_msg void OnBtnRegister();
+	virtual BOOL OnInitDialog();
+	DECLARE_MESSAGE_MAP()
+
+	friend struct DlgMonsterDetail2Probe ;
+};
+
+#endif

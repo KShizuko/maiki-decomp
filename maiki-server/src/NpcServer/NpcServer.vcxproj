@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E91929C9-C02F-4E03-9101-17993CCD81AB}</ProjectGuid>
+    <RootNamespace>NpcServer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <Import Project="..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>.;NpcKernel;..\Common;..\Comm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link><AdditionalDependencies>version.lib;%(AdditionalDependencies)</AdditionalDependencies><SubSystem>Windows</SubSystem></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="StdAfx.cpp" />
+    <ClCompile Include="ClientSocket.cpp" />
+    <ClCompile Include="KernelThread.cpp" />
+    <ClCompile Include="NpcServer.cpp" />
+    <ClCompile Include="NpcServerDlg.cpp" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="ClientSocket.h" />
+    <ClInclude Include="KernelThread.h" />
+    <ClInclude Include="NpcServer.h" />
+    <ClInclude Include="NpcServerDlg.h" />
+    <ClInclude Include="I_Shell.h" />
+    <ClInclude Include="typedef.h" />
+    <ClInclude Include="protocol.h" />
+    <ClInclude Include="P_ServerManager.h" />
+    <ClInclude Include="Resource.h" />
+    <ResourceCompile Include="NpcServer.rc" />
+    <None Include="res\NpcServer.rc2" />
+    <Image Include="res\IDR_MAINFRAME.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AiModule\AiModule.vcxproj"><Project>{DB44F9FE-19B2-41ED-A0EE-979659B476AB}</Project></ProjectReference>
+    <ProjectReference Include="..\Analyst\Analyst.vcxproj"><Project>{8BCE3941-0B58-4C30-AB69-126E64E85E7B}</Project></ProjectReference>
+    <ProjectReference Include="..\Comm\Comm.vcxproj"><Project>{375DEAB4-DC68-4B63-B95D-FD57556E62CF}</Project></ProjectReference>
+    <ProjectReference Include="..\Common\Common_Npc.vcxproj"><Project>{F573ABA2-6724-4CB4-A1C1-19F756977591}</Project></ProjectReference>
+    <ProjectReference Include="..\GameBaseCodeMT\GameBaseCodeMT_Npc.vcxproj"><Project>{6D3D7DD3-280D-4797-A7E7-8B02A3CD3F9C}</Project></ProjectReference>
+    <ProjectReference Include="..\MapData\MapData_Npc.vcxproj"><Project>{03484E31-EF28-488F-BCCE-2826ECD57986}</Project></ProjectReference>
+    <ProjectReference Include="NpcKernel\NpcKernel.vcxproj"><Project>{7F2FE01F-FB9F-47F2-9163-B75A075E344D}</Project></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

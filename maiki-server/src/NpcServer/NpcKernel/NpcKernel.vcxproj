@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7F2FE01F-FB9F-47F2-9163-B75A075E344D}</ProjectGuid>
+    <RootNamespace>NpcKernel</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\props\maiki-server.props" />
+  <Import Project="..\..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>.;NetWork;..;..\..\Common;..\..\GameBaseCodeMT;..\..\GameBaseCodeMT\GameDbCode;..\..\Comm;..\..\MapData;..\..\AiModule;..\..\AiModule\source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="define.h" />
+    <ClInclude Include="chn_rc.h" />
+    <ClInclude Include="protocol.h" />
+    <ClInclude Include="I_Shell.h" />
+    <ClInclude Include="I_Role.h" />
+    <ClInclude Include="GameObj.h" />
+    <ClCompile Include="GameObj.cpp" />
+    <ClCompile Include="NpcType.cpp" />
+    <ClInclude Include="NpcType.h" />
+    <ClCompile Include="ItemType.cpp" />
+    <ClInclude Include="ItemType.h" />
+    <ClInclude Include="eng_rc.h" />
+    <ClInclude Include="AgentData.h" />
+    <ClInclude Include="Team.h" />
+    <ClInclude Include="Item.h" />
+    <ClCompile Include="Item.cpp" />
+    <ClInclude Include="ItemPack.h" />
+    <ClCompile Include="ItemPack.cpp" />
+    <ClInclude Include="Body.h" />
+    <ClInclude Include="Sense.h" />
+    <ClCompile Include="Sense.cpp" />
+    <ClInclude Include="RoleFight.h" />
+    <ClInclude Include="RoleMove.h" />
+    <ClInclude Include="NpcGenerator.h" />
+    <ClInclude Include="DynaNpcGen.h" />
+    <ClCompile Include="DynaNpcGen.cpp" />
+    <ClInclude Include="GameLogicFunc.h" />
+    <ClCompile Include="GameLogicFunc.cpp" />
+    <ClInclude Include="Npc.h" />
+    <ClInclude Include="User.h" />
+    <ClCompile Include="User.cpp" />
+    <ClInclude Include="Agent.h" />
+    <ClInclude Include="NetWork\MsgWalk.h" />
+    <ClInclude Include="NetWork\AllMsg.h" />
+    <ClInclude Include="NetWork\MsgTalk.h" />
+    <ClInclude Include="NetWork\MsgPlayer.h" />
+    <ClInclude Include="NetWork\MsgNpc.h" />
+    <ClInclude Include="NetWork\MsgAiNpcInfo.h" />
+    <ClInclude Include="NetWork\MsgLogin.h" />
+    <ClInclude Include="NetWork\MsgAction.h" />
+    <ClInclude Include="NetWork\MsgInteract.h" />
+    <ClInclude Include="NetWork\MsgWalkEx.h" />
+    <ClInclude Include="NetWork\MsgUserAttrib.h" />
+    <ClInclude Include="NetWork\MsgMagicEffect.h" />
+    <ClInclude Include="NetWork\MsgSyndicate.h" />
+    <ClInclude Include="NetWork\MsgUserInfo.h" />
+    <ClInclude Include="NetWork\MsgItem.h" />
+    <ClInclude Include="NetWork\MsgItemInfo.h" />
+    <ClInclude Include="NetWork\MsgTeam.h" />
+    <ClInclude Include="NetWork\MsgTeamMember.h" />
+    <ClInclude Include="NetWork\MsgEudemonInfo.h" />
+    <ClInclude Include="NetWork\MsgTrapKill.h" />
+    <ClInclude Include="NetWork\MsgBeauty.h" />
+    <ClInclude Include="NetWork\MsgAI_Player.h" />
+    <ClInclude Include="NpcManager.h" />
+    <ClCompile Include="NpcManager.cpp" />
+    <ClCompile Include="Team.cpp" />
+    <ClCompile Include="Agent.cpp" />
+    <ClCompile Include="Body.cpp" />
+    <ClCompile Include="RoleMove.cpp" />
+    <ClCompile Include="RoleFight.cpp" />
+    <ClCompile Include="NpcGenerator.cpp" />
+    <ClInclude Include="I_AiAction.h" />
+    <ClInclude Include="AiScript.h" />
+    <ClCompile Include="AiScript.cpp" />
+    <ClInclude Include="BeautyManager.h" />
+    <ClCompile Include="BeautyManager.cpp" />
+    <ClInclude Include="AiAction\AiWander.h" />
+    <ClCompile Include="AiAction\AiWander.cpp" />
+    <ClInclude Include="AiAction\AiBeast.h" />
+    <ClCompile Include="AiAction\AiBeast.cpp" />
+    <ClInclude Include="RoleInfoManager.h" />
+    <ClCompile Include="NpcWorld.cpp" />
+    <ClCompile Include="Npc.cpp" />
+    <ClCompile Include="RoleInfoManager.cpp" />
+    <ClCompile Include="NetWork\MsgLogin.cpp" />
+    <ClCompile Include="NetWork\MsgTrapKill.cpp" />
+    <ClCompile Include="NetWork\MsgBeauty.cpp" />
+    <ClCompile Include="NetWork\MsgAI_Player.cpp" />
+    <ClCompile Include="NetWork\MsgAiNpcInfo.cpp" />
+    <ClCompile Include="NetWork\MsgWalkEx.cpp" />
+    <ClCompile Include="NetWork\MsgNpc.cpp" />
+    <ClCompile Include="NetWork\MsgSyndicate.cpp" />
+    <ClCompile Include="NetWork\MsgEudemonInfo.cpp" />
+    <ClCompile Include="NetWork\MsgMagicEffect.cpp" />
+    <ClCompile Include="NetWork\MsgTeamMember.cpp" />
+    <ClCompile Include="NetWork\MsgTeam.cpp" />
+    <ClCompile Include="NetWork\MsgItemInfo.cpp" />
+    <ClCompile Include="NetWork\MsgItem.cpp" />
+    <ClCompile Include="NetWork\MsgUserInfo.cpp" />
+    <ClCompile Include="NetWork\MsgUserAttrib.cpp" />
+    <ClCompile Include="NetWork\MsgWalk.cpp" />
+    <ClCompile Include="NetWork\MsgInteract.cpp" />
+    <ClCompile Include="NetWork\MsgAction.cpp" />
+    <ClCompile Include="NetWork\MsgTalk.cpp" />
+    <ClCompile Include="NetWork\MsgPlayer.cpp" />
+    <ClCompile Include="NetWork\NetMsg.cpp" />
+    <ClInclude Include="UserManager.h" />
+    <ClCompile Include="UserManager.cpp" />
+    <ClInclude Include="SynManager.h" />
+    <ClCompile Include="SynManager.cpp" />
+    <ClInclude Include="GameBlock.h" />
+    <ClCompile Include="GameBlock.cpp" />
+    <ClInclude Include="GameMap.h" />
+    <ClCompile Include="GameMap.cpp" />
+    <ClInclude Include="MapManager.h" />
+    <ClCompile Include="MapManager.cpp" />
+    <ClInclude Include="MagicType.h" />
+    <ClCompile Include="MagicType.cpp" />
+    <ClInclude Include="Global.h" />
+    <ClCompile Include="Global.cpp" />
+    <ClInclude Include="NpcWorld.h" />
+    <ClInclude Include="T_SingleMap2.h" />
+    <ClInclude Include="NetWork\NetworkDef.h" />
+    <ClInclude Include="NetWork\NetMsg.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6D3D7DD3-280D-4797-A7E7-8B02A3CD3F9C}</ProjectGuid>
+    <RootNamespace>GameBaseCodeMT_Npc</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <Import Project="..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>.;..\Common;..\Analyst;..\Comm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="DbCommon\DbCommon.cpp" />
+    <ClInclude Include="DbCommon\DbCommon.h" />
+    <ClCompile Include="GameDbCode\Svar.cpp" />
+    <ClInclude Include="GameDbCode\Svar.h" />
+    <ClCompile Include="GameDbCode\DbFieldDef.cpp" />
+    <ClInclude Include="GameDbCode\DbFieldDef.h" />
+    <ClCompile Include="GameDbCode\MkCountField.cpp" />
+    <ClInclude Include="GameDbCode\MkCountField.h" />
+    <ClCompile Include="GameDbCode\DbRecord.cpp" />
+    <ClInclude Include="GameDbCode\DbRecord.h" />
+    <ClCompile Include="GameDbCode\GameRecord.cpp" />
+    <ClInclude Include="GameDbCode\GameRecord.h" />
+    <ClInclude Include="GameDbCode\GameRecordNpc.h" />
+    <ClCompile Include="GameDbCode\GameDatabase.cpp" />
+    <ClInclude Include="GameDbCode\GameDatabase.h" />
+    <ClInclude Include="I_mydb.h" />
+    <ClInclude Include="I_DbAssistant.h" />
+    <ClCompile Include="DbAssistant\DbAssistant.cpp" />
+    <ClInclude Include="GameData.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

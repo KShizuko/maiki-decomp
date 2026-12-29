@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B0E41BA2-D4E3-4BCA-ACEE-E2D412A09A97}</ProjectGuid>
+    <RootNamespace>MapData</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><AdditionalIncludeDirectories>.;source;..\Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="source\MapObj.cpp" />
+    <ClInclude Include="source\MapObj.h" />
+    <ClCompile Include="source\Layer.cpp" />
+    <ClInclude Include="source\Layer.h" />
+    <ClInclude Include="I_MapData.h" />
+    <ClInclude Include="source\typedef.h" />
+    <ClCompile Include="source\TerrainObjPart.cpp" />
+    <ClInclude Include="source\TerrainObjPart.h" />
+    <ClCompile Include="source\TerrainObj.cpp" />
+    <ClInclude Include="source\TerrainObj.h" />
+    <ClCompile Include="source\s_Cell.cpp" />
+    <ClInclude Include="source\s_Cell.h" />
+    <ClCompile Include="source\s_MapData.cpp" />
+    <ClInclude Include="source\s_MapData.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DE4AAC68-B593-430E-8019-645127C27B55}</ProjectGuid>
+    <RootNamespace>AccountServer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <Import Project="..\..\props\maiki-connector.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>.;GameBaseCode;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>winmm.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AccountServer.cpp" />
+    <ClCompile Include="AccountServerDlg.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AccountServer.h" />
+    <ClInclude Include="AccountServerDlg.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="AccountServer.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\AccountServer.ico" />
+    <None Include="res\AccountServer.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="AccountKernel.vcxproj"><Project>{2BA62A38-D8C4-4C07-B070-8EECF57AFE9A}</Project></ProjectReference>
+    <ProjectReference Include="GameBaseCode\GameBaseCode.vcxproj"><Project>{27EAE4F9-69CE-45D9-B4E4-D4CFB0A7E034}</Project></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

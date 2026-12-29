@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{03484E31-EF28-488F-BCCE-2826ECD57986}</ProjectGuid>
+    <RootNamespace>MapData_Npc</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\maiki-server.props" />
+  <ItemDefinitionGroup>
+    <ClCompile><PreprocessorDefinitions>MK_NPCSERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>.;source;..\Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="source\MapObj.cpp" />
+    <ClInclude Include="source\MapObj.h" />
+    <ClCompile Include="source\Layer.cpp" />
+    <ClInclude Include="source\Layer.h" />
+    <ClInclude Include="I_MapData.h" />
+    <ClInclude Include="source\typedef.h" />
+    <ClCompile Include="source\TerrainObjPart.cpp" />
+    <ClInclude Include="source\TerrainObjPart.h" />
+    <ClCompile Include="source\TerrainObj.cpp" />
+    <ClInclude Include="source\TerrainObj.h" />
+    <ClInclude Include="source\T_CompactObjSet.h" />
+    <ClCompile Include="source\Cell.cpp" />
+    <ClInclude Include="source\Cell.h" />
+    <ClCompile Include="source\MapData.cpp" />
+    <ClInclude Include="source\MapData.h" />
+    <ClCompile Include="source\MapDataPath.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
